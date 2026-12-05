@@ -16,6 +16,8 @@ export interface MediaSummary {
   voteAverage: number | null;
   voteCount: number | null;
   genres: string[];
+  /** TMDB genre identifiers, retained for mode-specific catalogue filtering. */
+  genreIds?: number[];
 }
 
 export interface MediaPage {

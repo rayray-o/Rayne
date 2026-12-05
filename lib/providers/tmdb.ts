@@ -159,6 +159,7 @@ function normalizeMedia(
       typeof item.vote_average === "number" ? item.vote_average : null,
     voteCount: typeof item.vote_count === "number" ? item.vote_count : null,
     genres: (item.genres || []).map((genre) => genre.name).filter(Boolean),
+    genreIds: item.genre_ids ?? [],
   };
 }
 

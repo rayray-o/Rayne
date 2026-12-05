@@ -35,6 +35,7 @@ export function RayneVideoPlayer({
   onProgress,
 }: RayneVideoPlayerProps) {
   const lastProgressWrite = useRef(0);
+  const durationRef = useRef(0);
 
   const onProviderChange = useCallback(
     (provider: MediaProviderAdapter | null) => {
@@ -51,8 +52,12 @@ export function RayneVideoPlayer({
     [],
   );
 
+  const onDurationChange = useCallback((duration: number) => {
+    durationRef.current = duration;
+  }, []);
+
   const onTimeUpdate = useCallback(
-    (detail: { currentTime: number; duration: number }) => {
+    (detail: { currentTime: number }) => {
       const now = Date.now();
 
       if (now - lastProgressWrite.current < 5000) {
@@ -60,7 +65,7 @@ export function RayneVideoPlayer({
       }
 
       const currentTime = detail.currentTime;
-      const duration = detail.duration;
+      const duration = durationRef.current;
 
       if (!Number.isFinite(currentTime) || currentTime < 0) {
         return;
@@ -87,6 +92,7 @@ export function RayneVideoPlayer({
         streamType="on-demand"
         preload="metadata"
         onProviderChange={onProviderChange}
+        onDurationChange={onDurationChange}
         onTimeUpdate={onTimeUpdate}
       >
         <MediaProvider />

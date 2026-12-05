@@ -1,6 +1,6 @@
 {
   "name": "rayne-web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "engines": {
     "node": ">=22.0.0"
@@ -13,7 +13,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@vidstack/react": "next",
     "framer-motion": "^15.0.1",
+    "hls.js": "^1.7.4",
     "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
